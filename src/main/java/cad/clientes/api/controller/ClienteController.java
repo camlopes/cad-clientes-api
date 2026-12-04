@@ -7,10 +7,11 @@ import cad.clientes.api.model.Cliente;
 import cad.clientes.api.model.EstadoCivil;
 import cad.clientes.api.model.Sexo;
 import cad.clientes.api.repository.ClienteRepository;
+import cad.clientes.api.service.ClienteService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -20,12 +21,13 @@ import org.springframework.web.util.UriComponentsBuilder;
 import java.time.LocalDate;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("clientes")
 @SecurityRequirement(name = "bearer-key")
 public class ClienteController {
 
-    @Autowired
-    private ClienteRepository repository;
+    private final ClienteRepository repository;
+    private final ClienteService service;
 
     @PostMapping
     @Transactional
@@ -40,8 +42,7 @@ public class ClienteController {
     @PutMapping
     @Transactional
     public ResponseEntity atualizar(@RequestBody @Valid AtualizacaoClienteRequest dados) {
-        var cliente = repository.getReferenceById(dados.id());
-        cliente.atualizarInformacoes(dados);
+        var cliente = service.atualizarInformacoes(dados);
         return ResponseEntity.ok(new DetalhamentoClienteResponse(cliente));
     }
 

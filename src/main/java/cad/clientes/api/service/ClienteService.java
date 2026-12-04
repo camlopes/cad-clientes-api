@@ -1,4 +1,58 @@
 package cad.clientes.api.service;
 
+import cad.clientes.api.dto.AtualizacaoClienteRequest;
+import cad.clientes.api.model.Cliente;
+import cad.clientes.api.repository.ClienteRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import java.time.LocalDate;
+
+@Service
+@RequiredArgsConstructor
 public class ClienteService {
+
+    private final ClienteRepository repository;
+
+    public Cliente atualizarInformacoes(AtualizacaoClienteRequest dados) {
+        var cliente = repository.getReferenceById(dados.id());
+
+        if (dados.nomeCompleto() != null) {
+            cliente.setNomeCompleto(dados.nomeCompleto());
+        }
+        if (dados.dataNascimento() != null){
+            cliente.setDataNascimento(dados.dataNascimento());
+            cliente.setIdade(cliente.calculaIdade(dados.dataNascimento()));
+        }
+        if (dados.idade() != 0){
+            cliente.setIdade(dados.idade());
+            var anoNascimentoCorreta = LocalDate.now().getYear() - dados.idade();
+            cliente.setDataNascimento(cliente.getDataNascimento().withYear(anoNascimentoCorreta));
+        }
+        if (dados.cpf() != null) {
+            cliente.setCpf(dados.cpf());
+        }
+        if (dados.telefone() != null) {
+            cliente.setTelefone(dados.telefone());
+        }
+        if (dados.email() != null) {
+            cliente.setEmail(dados.email());
+        }
+        if (dados.sexo() != null) {
+            cliente.setSexo(dados.sexo());
+        }
+        if (dados.estadoCivil() != null) {
+            cliente.setEstadoCivil(dados.estadoCivil());
+        }
+        if (dados.profissao() != null) {
+            cliente.setProfissao(dados.profissao());
+        }
+        if (dados.nacionalidade() != null) {
+            cliente.setNacionalidade(dados.nacionalidade());
+        }
+        if (dados.endereco() != null) {
+            cliente.getEndereco().atualizarInformacoes(dados.endereco());
+        }
+        return cliente;
+    }
+
 }
