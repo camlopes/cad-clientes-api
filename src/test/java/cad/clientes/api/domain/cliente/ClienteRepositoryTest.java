@@ -1,6 +1,7 @@
 package cad.clientes.api.domain.cliente;
 
-import cad.clientes.api.domain.endereco.DadosEndereco;
+import cad.clientes.api.dto.EnderecoRequest;
+import cad.clientes.api.dto.CadastroClienteRequest;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -148,8 +149,8 @@ class ClienteRepositoryTest {
         return cliente;
     }
 
-    private DadosCadastroCliente dadosCliente(String nomeCompleto, LocalDate dataNascimento, String cpf, String email) {
-        return new DadosCadastroCliente(
+    private CadastroClienteRequest dadosCliente(String nomeCompleto, LocalDate dataNascimento, String cpf, String email) {
+        return new CadastroClienteRequest(
                 nomeCompleto,
                 dataNascimento,
                 cpf,
@@ -163,8 +164,8 @@ class ClienteRepositoryTest {
         );
     }
 
-    private DadosEndereco dadosEndereco() {
-        return new DadosEndereco(
+    private EnderecoRequest dadosEndereco() {
+        return new EnderecoRequest(
                 "rua xpto",
                 "bairro",
                 "00000000",

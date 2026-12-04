@@ -1,6 +1,8 @@
 package cad.clientes.api.domain.cliente;
 
 import cad.clientes.api.domain.endereco.Endereco;
+import cad.clientes.api.dto.AtualizacaoClienteRequest;
+import cad.clientes.api.dto.CadastroClienteRequest;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
@@ -33,7 +35,7 @@ public class Cliente {
     @Embedded
     private Endereco endereco;
 
-    public Cliente(DadosCadastroCliente dados) {
+    public Cliente(CadastroClienteRequest dados) {
         this.nomeCompleto = dados.nomeCompleto();
         this.dataNascimento = dados.dataNascimento();
         this.idade = calculaIdade(dados.dataNascimento());
@@ -53,7 +55,7 @@ public class Cliente {
         return idade;
     }
 
-    public void atualizarInformacoes(DadosAtualizacaoCliente dados) {
+    public void atualizarInformacoes(AtualizacaoClienteRequest dados) {
         if (dados.nomeCompleto() != null) {
             this.nomeCompleto = dados.nomeCompleto();
         }

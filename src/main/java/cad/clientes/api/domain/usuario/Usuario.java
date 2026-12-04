@@ -1,5 +1,6 @@
 package cad.clientes.api.domain.usuario;
 
+import cad.clientes.api.dto.UsuarioRequest;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
@@ -27,7 +28,7 @@ public class Usuario implements UserDetails {
     @Enumerated(EnumType.STRING)
     private Perfil perfil;
 
-    public Usuario(DadosUsuario autor) {
+    public Usuario(UsuarioRequest autor) {
         this.nome = autor.nome();
         this.email = autor.email();
     }

@@ -1,11 +1,12 @@
-package cad.clientes.api.domain.cliente;
+package cad.clientes.api.dto;
 
-import cad.clientes.api.domain.endereco.DadosEndereco;
+import cad.clientes.api.domain.cliente.EstadoCivil;
+import cad.clientes.api.domain.cliente.Sexo;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import java.time.LocalDate;
 
-public record DadosAtualizacaoCliente(
+public record AtualizacaoClienteRequest(
         @NotNull
         Long id,
         @Size(min = 3, max = 100)
@@ -24,5 +25,5 @@ public record DadosAtualizacaoCliente(
         String profissao,
         String nacionalidade,
         @Valid
-        DadosEndereco endereco) {
+        EnderecoRequest endereco) {
 }

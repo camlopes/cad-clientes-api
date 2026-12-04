@@ -1,6 +1,9 @@
 package cad.clientes.api.controller;
 
 import cad.clientes.api.domain.cliente.*;
+import cad.clientes.api.dto.AtualizacaoClienteRequest;
+import cad.clientes.api.dto.CadastroClienteRequest;
+import cad.clientes.api.dto.DetalhamentoClienteResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
@@ -23,20 +26,20 @@ public class ClienteController {
 
     @PostMapping
     @Transactional
-    public ResponseEntity cadastrar(@RequestBody @Valid DadosCadastroCliente dados, UriComponentsBuilder uriBuilder) {
+    public ResponseEntity cadastrar(@RequestBody @Valid CadastroClienteRequest dados, UriComponentsBuilder uriBuilder) {
         var cliente = new Cliente(dados);
         repository.save(cliente);
         var uri = uriBuilder.path("/clientes/{id}").buildAndExpand(cliente.getId()).toUri();
 
-        return ResponseEntity.created(uri).body(new DadosDetalhamentoCliente(cliente));
+        return ResponseEntity.created(uri).body(new DetalhamentoClienteResponse(cliente));
     }
 
     @PutMapping
     @Transactional
-    public ResponseEntity atualizar(@RequestBody @Valid DadosAtualizacaoCliente dados) {
+    public ResponseEntity atualizar(@RequestBody @Valid AtualizacaoClienteRequest dados) {
         var cliente = repository.getReferenceById(dados.id());
         cliente.atualizarInformacoes(dados);
-        return ResponseEntity.ok(new DadosDetalhamentoCliente(cliente));
+        return ResponseEntity.ok(new DetalhamentoClienteResponse(cliente));
     }
 
     @DeleteMapping("/{id}")
@@ -47,13 +50,13 @@ public class ClienteController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<DadosDetalhamentoCliente>> listar(@PageableDefault(size = 10, sort = {"nomeCompleto"}) Pageable paginacao) {
-        var page = repository.findAll(paginacao).map(DadosDetalhamentoCliente::new);
+    public ResponseEntity<Page<DetalhamentoClienteResponse>> listar(@PageableDefault(size = 10, sort = {"nomeCompleto"}) Pageable paginacao) {
+        var page = repository.findAll(paginacao).map(DetalhamentoClienteResponse::new);
         return ResponseEntity.ok(page);
     }
 
     @GetMapping("/atributos")
-    public ResponseEntity<Page<DadosDetalhamentoCliente>> listarPorAtributos(
+    public ResponseEntity<Page<DetalhamentoClienteResponse>> listarPorAtributos(
             @PageableDefault(size = 10, sort = {"nomeCompleto"}) Pageable paginacao,
             @RequestParam(required = false) String nomeCompleto,
             @RequestParam(required = false) LocalDate dataNascimento,
@@ -69,7 +72,7 @@ public class ClienteController {
             @RequestParam(required = false) String cidade,
             @RequestParam(required = false) String uf) {
         var page = repository.listarPorAtributos(paginacao, nomeCompleto, dataNascimento, idade, cpf, telefone, email, sexo,
-                estadoCivil, profissao, nacionalidade, cep, cidade, uf).map(DadosDetalhamentoCliente::new);
+                estadoCivil, profissao, nacionalidade, cep, cidade, uf).map(DetalhamentoClienteResponse::new);
         return ResponseEntity.ok(page);
     }
 }

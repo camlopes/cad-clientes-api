@@ -1,5 +1,6 @@
 package cad.clientes.api.domain.endereco;
 
+import cad.clientes.api.dto.EnderecoRequest;
 import jakarta.persistence.Embeddable;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -18,7 +19,7 @@ public class Endereco {
     private String cidade;
     private String uf;
 
-    public Endereco(DadosEndereco dados) {
+    public Endereco(EnderecoRequest dados) {
         this.logradouro = dados.logradouro();
         this.bairro = dados.bairro();
         this.cep = dados.cep();
@@ -28,7 +29,7 @@ public class Endereco {
         this.complemento = dados.complemento();
     }
 
-    public void atualizarInformacoes(DadosEndereco dados) {
+    public void atualizarInformacoes(EnderecoRequest dados) {
         if (dados.logradouro() != null) {
             this.logradouro = dados.logradouro();
         }

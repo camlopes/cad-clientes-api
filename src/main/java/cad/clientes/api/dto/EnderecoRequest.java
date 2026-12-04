@@ -1,9 +1,9 @@
-package cad.clientes.api.domain.endereco;
+package cad.clientes.api.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 
-public record DadosEndereco(
+public record EnderecoRequest(
         @NotBlank
         String logradouro,
         @NotBlank

@@ -1,9 +1,12 @@
-package cad.clientes.api.domain.cliente;
+package cad.clientes.api.dto;
 
+import cad.clientes.api.domain.cliente.Cliente;
+import cad.clientes.api.domain.cliente.EstadoCivil;
+import cad.clientes.api.domain.cliente.Sexo;
 import cad.clientes.api.domain.endereco.Endereco;
 import java.time.LocalDate;
 
-public record DadosDetalhamentoCliente(
+public record DetalhamentoClienteResponse(
         Long id,
         String nomeCompleto,
         LocalDate dataNascimento,
@@ -17,7 +20,7 @@ public record DadosDetalhamentoCliente(
         String nacionalidade,
         Endereco endereco) {
 
-    public DadosDetalhamentoCliente(Cliente cliente) {
+    public DetalhamentoClienteResponse(Cliente cliente) {
         this(cliente.getId(),
                 cliente.getNomeCompleto(),
                 cliente.getDataNascimento(),

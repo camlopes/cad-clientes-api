@@ -1,8 +1,8 @@
-package cad.clientes.api.domain.usuario;
+package cad.clientes.api.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
-public record DadosUsuario(
+public record UsuarioRequest(
         @NotBlank
         String nome,
         @NotBlank

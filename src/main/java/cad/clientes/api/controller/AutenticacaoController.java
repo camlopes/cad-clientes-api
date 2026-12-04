@@ -1,8 +1,8 @@
 package cad.clientes.api.controller;
 
-import cad.clientes.api.domain.usuario.DadosAutenticacao;
+import cad.clientes.api.dto.AutenticacaoRequest;
 import cad.clientes.api.domain.usuario.Usuario;
-import cad.clientes.api.infra.security.DadosTokenJWT;
+import cad.clientes.api.dto.TokenJWTResponse;
 import cad.clientes.api.infra.security.TokenService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,12 +25,12 @@ public class AutenticacaoController {
     private TokenService tokenService;
 
     @PostMapping
-    public ResponseEntity efetuarLogin(@RequestBody @Valid DadosAutenticacao dados) {
+    public ResponseEntity efetuarLogin(@RequestBody @Valid AutenticacaoRequest dados) {
         try {
             var authenticationToken = new UsernamePasswordAuthenticationToken(dados.email(), dados.senha());
             var authentication = manager.authenticate(authenticationToken);
             var tokenJWT = tokenService.gerarToken((Usuario) authentication.getPrincipal());
-            return ResponseEntity.ok(new DadosTokenJWT(tokenJWT));
+            return ResponseEntity.ok(new TokenJWTResponse(tokenJWT));
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.badRequest().body(e.getMessage());

@@ -1,7 +1,9 @@
 package cad.clientes.api.controller;
 
 import cad.clientes.api.domain.cliente.*;
-import cad.clientes.api.domain.endereco.DadosEndereco;
+import cad.clientes.api.dto.EnderecoRequest;
+import cad.clientes.api.dto.CadastroClienteRequest;
+import cad.clientes.api.dto.DetalhamentoClienteResponse;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,10 +32,10 @@ class ClienteControllerTest {
     private MockMvc mvc;
 
     @Autowired
-    private JacksonTester<DadosCadastroCliente> dadosCadastroClienteJson;
+    private JacksonTester<CadastroClienteRequest> dadosCadastroClienteJson;
 
     @Autowired
-    private JacksonTester<DadosDetalhamentoCliente> dadosDetalhamentoClienteJson;
+    private JacksonTester<DetalhamentoClienteResponse> dadosDetalhamentoClienteJson;
 
     @MockitoBean
     private ClienteRepository repository;
@@ -75,13 +77,13 @@ class ClienteControllerTest {
         assertThat(response.getContentAsString()).isEqualTo(jsonEsperado);
     }
 
-    private DadosDetalhamentoCliente dadosDetalhamentoCliente(DadosCadastroCliente dadosCadastroCliente) {
+    private DetalhamentoClienteResponse dadosDetalhamentoCliente(CadastroClienteRequest dadosCadastroCliente) {
         var cliente = new Cliente(dadosCadastroCliente);
-        return new DadosDetalhamentoCliente(cliente);
+        return new DetalhamentoClienteResponse(cliente);
     }
 
-    private DadosCadastroCliente dadosCliente(String nomeCompleto, LocalDate dataNascimento, String cpf, String email) {
-        return new DadosCadastroCliente(
+    private CadastroClienteRequest dadosCliente(String nomeCompleto, LocalDate dataNascimento, String cpf, String email) {
+        return new CadastroClienteRequest(
                 nomeCompleto,
                 dataNascimento,
                 cpf,
@@ -95,8 +97,8 @@ class ClienteControllerTest {
         );
     }
 
-    private DadosEndereco dadosEndereco() {
-        return new DadosEndereco(
+    private EnderecoRequest dadosEndereco() {
+        return new EnderecoRequest(
                 "rua xpto",
                 "bairro",
                 "00000000",
