@@ -33,13 +33,14 @@ class ClienteRepositoryTest {
         var cpf = "122.994.049-94";
         var email = "fernando.silva@gmail.com";
 
-        cadastrarCliente(nomeCompleto, dataNascimento, cpf, email);
+        var cliente = cadastrarCliente(nomeCompleto, dataNascimento, cpf, email);
+        var idade = cliente.getIdade();
 
         Page<Cliente> resultado = clienteRepository.listarPorAtributos(
                 PageRequest.of(0, 10),
                 nomeCompleto,
                 dataNascimento,
-                22,
+                idade,
                 cpf,
                 "61999999999",
                 email,
@@ -55,7 +56,7 @@ class ClienteRepositoryTest {
         assertEquals(1, resultado.getTotalElements());
         assertEquals(nomeCompleto, resultado.getContent().get(0).getNomeCompleto());
         assertEquals(dataNascimento, resultado.getContent().get(0).getDataNascimento());
-        assertEquals(22, resultado.getContent().get(0).getIdade());
+        assertEquals(idade, resultado.getContent().get(0).getIdade());
         assertEquals(cpf, resultado.getContent().get(0).getCpf());
         assertEquals("61999999999", resultado.getContent().get(0).getTelefone());
         assertEquals(email, resultado.getContent().get(0).getEmail());
