@@ -2,6 +2,10 @@ package cad.clientes.api.domain.cliente;
 
 import cad.clientes.api.dto.EnderecoRequest;
 import cad.clientes.api.dto.CadastroClienteRequest;
+import cad.clientes.api.model.Cliente;
+import cad.clientes.api.model.EstadoCivil;
+import cad.clientes.api.model.Sexo;
+import cad.clientes.api.repository.ClienteRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

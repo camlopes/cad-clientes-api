@@ -1,7 +1,7 @@
 package cad.clientes.api.controller;
 
 import cad.clientes.api.dto.AutenticacaoRequest;
-import cad.clientes.api.domain.usuario.Usuario;
+import cad.clientes.api.model.Usuario;
 import cad.clientes.api.dto.TokenJWTResponse;
 import cad.clientes.api.infra.security.TokenService;
 import jakarta.validation.Valid;

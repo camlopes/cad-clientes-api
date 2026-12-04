@@ -1,4 +1,4 @@
-package cad.clientes.api.domain.usuario;
+package cad.clientes.api.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

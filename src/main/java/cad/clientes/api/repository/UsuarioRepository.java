@@ -1,5 +1,6 @@
-package cad.clientes.api.domain.usuario;
+package cad.clientes.api.repository;
 
+import cad.clientes.api.model.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 

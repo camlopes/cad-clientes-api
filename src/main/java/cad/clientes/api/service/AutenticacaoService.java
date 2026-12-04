@@ -1,5 +1,6 @@
-package cad.clientes.api.domain.usuario;
+package cad.clientes.api.service;
 
+import cad.clientes.api.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

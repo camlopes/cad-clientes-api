@@ -1,6 +1,6 @@
 package cad.clientes.api.infra.security;
 
-import cad.clientes.api.domain.usuario.UsuarioRepository;
+import cad.clientes.api.repository.UsuarioRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

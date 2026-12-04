@@ -1,7 +1,7 @@
 package cad.clientes.api.dto;
 
-import cad.clientes.api.domain.cliente.EstadoCivil;
-import cad.clientes.api.domain.cliente.Sexo;
+import cad.clientes.api.model.EstadoCivil;
+import cad.clientes.api.model.Sexo;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import java.time.LocalDate;

@@ -1,4 +1,4 @@
-package cad.clientes.api.domain.usuario;
+package cad.clientes.api.model;
 
 import cad.clientes.api.dto.UsuarioRequest;
 import jakarta.persistence.*;

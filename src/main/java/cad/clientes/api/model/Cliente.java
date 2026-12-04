@@ -1,6 +1,5 @@
-package cad.clientes.api.domain.cliente;
+package cad.clientes.api.model;
 
-import cad.clientes.api.domain.endereco.Endereco;
 import cad.clientes.api.dto.AtualizacaoClienteRequest;
 import cad.clientes.api.dto.CadastroClienteRequest;
 import jakarta.persistence.*;

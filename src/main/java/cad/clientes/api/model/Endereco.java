@@ -1,4 +1,4 @@
-package cad.clientes.api.domain.endereco;
+package cad.clientes.api.model;
 
 import cad.clientes.api.dto.EnderecoRequest;
 import jakarta.persistence.Embeddable;

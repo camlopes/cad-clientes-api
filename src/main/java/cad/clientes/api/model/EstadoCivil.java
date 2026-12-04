@@ -1,4 +1,4 @@
-package cad.clientes.api.domain.cliente;
+package cad.clientes.api.model;
 
 public enum EstadoCivil {
     SOLTEIRO,

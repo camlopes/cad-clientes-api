@@ -1,9 +1,12 @@
 package cad.clientes.api.controller;
 
-import cad.clientes.api.domain.cliente.*;
 import cad.clientes.api.dto.AtualizacaoClienteRequest;
 import cad.clientes.api.dto.CadastroClienteRequest;
 import cad.clientes.api.dto.DetalhamentoClienteResponse;
+import cad.clientes.api.model.Cliente;
+import cad.clientes.api.model.EstadoCivil;
+import cad.clientes.api.model.Sexo;
+import cad.clientes.api.repository.ClienteRepository;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;

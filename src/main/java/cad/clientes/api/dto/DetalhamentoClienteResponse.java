@@ -1,9 +1,9 @@
 package cad.clientes.api.dto;
 
-import cad.clientes.api.domain.cliente.Cliente;
-import cad.clientes.api.domain.cliente.EstadoCivil;
-import cad.clientes.api.domain.cliente.Sexo;
-import cad.clientes.api.domain.endereco.Endereco;
+import cad.clientes.api.model.Cliente;
+import cad.clientes.api.model.EstadoCivil;
+import cad.clientes.api.model.Sexo;
+import cad.clientes.api.model.Endereco;
 import java.time.LocalDate;
 
 public record DetalhamentoClienteResponse(
