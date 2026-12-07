@@ -3,7 +3,6 @@ package cad.clientes.api.controller;
 import cad.clientes.api.dto.AtualizacaoClienteRequest;
 import cad.clientes.api.dto.CadastroClienteRequest;
 import cad.clientes.api.dto.DetalhamentoClienteResponse;
-import cad.clientes.api.model.Cliente;
 import cad.clientes.api.model.EstadoCivil;
 import cad.clientes.api.model.Sexo;
 import cad.clientes.api.repository.ClienteRepository;
@@ -32,10 +31,8 @@ public class ClienteController {
     @PostMapping
     @Transactional
     public ResponseEntity cadastrar(@RequestBody @Valid CadastroClienteRequest dados, UriComponentsBuilder uriBuilder) {
-        var cliente = new Cliente(dados);
-        repository.save(cliente);
+        var cliente = service.cadastrarCliente(dados);
         var uri = uriBuilder.path("/clientes/{id}").buildAndExpand(cliente.getId()).toUri();
-
         return ResponseEntity.created(uri).body(new DetalhamentoClienteResponse(cliente));
     }
 

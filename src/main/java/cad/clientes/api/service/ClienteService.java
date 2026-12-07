@@ -1,6 +1,7 @@
 package cad.clientes.api.service;
 
 import cad.clientes.api.dto.AtualizacaoClienteRequest;
+import cad.clientes.api.dto.CadastroClienteRequest;
 import cad.clientes.api.model.Cliente;
 import cad.clientes.api.repository.ClienteRepository;
 import lombok.RequiredArgsConstructor;
@@ -12,6 +13,12 @@ import java.time.LocalDate;
 public class ClienteService {
 
     private final ClienteRepository repository;
+
+    public Cliente cadastrarCliente(CadastroClienteRequest dados) {
+        var cliente = new Cliente(dados);
+        repository.save(cliente);
+        return cliente;
+    }
 
     public Cliente atualizarInformacoes(AtualizacaoClienteRequest dados) {
         var cliente = repository.getReferenceById(dados.id());
