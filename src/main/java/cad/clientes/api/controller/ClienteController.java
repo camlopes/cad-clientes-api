@@ -5,7 +5,6 @@ import cad.clientes.api.dto.CadastroClienteRequest;
 import cad.clientes.api.dto.DetalhamentoClienteResponse;
 import cad.clientes.api.model.EstadoCivil;
 import cad.clientes.api.model.Sexo;
-import cad.clientes.api.repository.ClienteRepository;
 import cad.clientes.api.service.ClienteService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.transaction.Transactional;
@@ -25,7 +24,6 @@ import java.time.LocalDate;
 @SecurityRequirement(name = "bearer-key")
 public class ClienteController {
 
-    private final ClienteRepository repository;
     private final ClienteService service;
 
     @PostMapping
@@ -72,8 +70,8 @@ public class ClienteController {
             @RequestParam(required = false) String cep,
             @RequestParam(required = false) String cidade,
             @RequestParam(required = false) String uf) {
-        var page = repository.listarPorAtributos(paginacao, nomeCompleto, dataNascimento, idade, cpf, telefone, email, sexo,
-                estadoCivil, profissao, nacionalidade, cep, cidade, uf).map(DetalhamentoClienteResponse::new);
+        var page = service.buscarClientePorAtributos(paginacao, nomeCompleto, dataNascimento, idade, cpf, telefone, email, sexo,
+                estadoCivil, profissao, nacionalidade, cep, cidade, uf);
         return ResponseEntity.ok(page);
     }
 }

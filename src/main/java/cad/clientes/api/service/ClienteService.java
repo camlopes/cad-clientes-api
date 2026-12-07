@@ -4,6 +4,8 @@ import cad.clientes.api.dto.AtualizacaoClienteRequest;
 import cad.clientes.api.dto.CadastroClienteRequest;
 import cad.clientes.api.dto.DetalhamentoClienteResponse;
 import cad.clientes.api.model.Cliente;
+import cad.clientes.api.model.EstadoCivil;
+import cad.clientes.api.model.Sexo;
 import cad.clientes.api.repository.ClienteRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -71,5 +73,13 @@ public class ClienteService {
 
     public Page<DetalhamentoClienteResponse> buscarClientePorId(Pageable paginacao) {
         return repository.findAll(paginacao).map(DetalhamentoClienteResponse::new);
+    }
+
+    public Page<DetalhamentoClienteResponse> buscarClientePorAtributos(Pageable paginacao, String nomeCompleto, LocalDate dataNascimento,
+                                                                       Integer idade, String cpf, String telefone, String email, Sexo sexo,
+                                                                       EstadoCivil estadoCivil, String profissao, String nacionalidade, String cep,
+                                                                       String cidade, String uf) {
+        return repository.listarPorAtributos(paginacao, nomeCompleto, dataNascimento, idade, cpf, telefone, email, sexo,
+                estadoCivil, profissao, nacionalidade, cep, cidade, uf).map(DetalhamentoClienteResponse::new);
     }
 }
