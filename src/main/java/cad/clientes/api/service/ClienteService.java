@@ -62,4 +62,7 @@ public class ClienteService {
         return cliente;
     }
 
+    public void excluirCliente(Long id) {
+        repository.deleteById(id);
+    }
 }

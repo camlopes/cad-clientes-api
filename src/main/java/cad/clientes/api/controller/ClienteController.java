@@ -46,7 +46,7 @@ public class ClienteController {
     @DeleteMapping("/{id}")
     @Transactional
     public ResponseEntity excluir(@PathVariable Long id) {
-        repository.deleteById(id);
+        service.excluirCliente(id);
         return ResponseEntity.noContent().build();
     }
 
