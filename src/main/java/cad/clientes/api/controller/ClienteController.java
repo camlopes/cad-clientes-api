@@ -7,7 +7,6 @@ import cad.clientes.api.model.EstadoCivil;
 import cad.clientes.api.model.Sexo;
 import cad.clientes.api.service.ClienteService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
-import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -27,7 +26,6 @@ public class ClienteController {
     private final ClienteService service;
 
     @PostMapping
-    @Transactional
     public ResponseEntity cadastrar(@RequestBody @Valid CadastroClienteRequest dados, UriComponentsBuilder uriBuilder) {
         var cliente = service.cadastrarCliente(dados);
         var uri = uriBuilder.path("/clientes/{id}").buildAndExpand(cliente.getId()).toUri();
@@ -35,14 +33,12 @@ public class ClienteController {
     }
 
     @PutMapping
-    @Transactional
     public ResponseEntity atualizar(@RequestBody @Valid AtualizacaoClienteRequest dados) {
         var cliente = service.atualizarInformacoes(dados);
         return ResponseEntity.ok(new DetalhamentoClienteResponse(cliente));
     }
 
     @DeleteMapping("/{id}")
-    @Transactional
     public ResponseEntity excluir(@PathVariable Long id) {
         service.excluirCliente(id);
         return ResponseEntity.noContent().build();

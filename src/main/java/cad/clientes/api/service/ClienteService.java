@@ -7,6 +7,7 @@ import cad.clientes.api.model.Cliente;
 import cad.clientes.api.model.EstadoCivil;
 import cad.clientes.api.model.Sexo;
 import cad.clientes.api.repository.ClienteRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -19,12 +20,14 @@ public class ClienteService {
 
     private final ClienteRepository repository;
 
+    @Transactional
     public Cliente cadastrarCliente(CadastroClienteRequest dados) {
         var cliente = new Cliente(dados);
         repository.save(cliente);
         return cliente;
     }
 
+    @Transactional
     public Cliente atualizarInformacoes(AtualizacaoClienteRequest dados) {
         var cliente = repository.getReferenceById(dados.id());
 
@@ -67,6 +70,7 @@ public class ClienteService {
         return cliente;
     }
 
+    @Transactional
     public void excluirCliente(Long id) {
         repository.deleteById(id);
     }
