@@ -52,7 +52,7 @@ public class ClienteController {
 
     @GetMapping
     public ResponseEntity<Page<DetalhamentoClienteResponse>> listar(@PageableDefault(size = 10, sort = {"nomeCompleto"}) Pageable paginacao) {
-        var page = repository.findAll(paginacao).map(DetalhamentoClienteResponse::new);
+        var page = service.buscarClientePorId(paginacao);
         return ResponseEntity.ok(page);
     }
 

@@ -2,9 +2,12 @@ package cad.clientes.api.service;
 
 import cad.clientes.api.dto.AtualizacaoClienteRequest;
 import cad.clientes.api.dto.CadastroClienteRequest;
+import cad.clientes.api.dto.DetalhamentoClienteResponse;
 import cad.clientes.api.model.Cliente;
 import cad.clientes.api.repository.ClienteRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 
@@ -64,5 +67,9 @@ public class ClienteService {
 
     public void excluirCliente(Long id) {
         repository.deleteById(id);
+    }
+
+    public Page<DetalhamentoClienteResponse> buscarClientePorId(Pageable paginacao) {
+        return repository.findAll(paginacao).map(DetalhamentoClienteResponse::new);
     }
 }
